@@ -113,7 +113,8 @@ function regimePanel() {
   $('o-aw').textContent = pc0(B.test_all.win_rate);
 }
 function solPanel() {
-  const s = (L && L.sol_hist && L.sol_hist.length > 3) ? L.sol_hist : B.sol_hist;
+  const liveSol = L && L.sol_hist && L.sol_hist.length > 3; const s = liveSol ? L.sol_hist : B.sol_hist;
+  $('s-lbl').textContent = liveSol ? 'SOL/USD · 1H · LIVE' : 'SOL/USD · 1H · BACKTEST DATA';
   const [x,w,h] = cv('c-sol'); grid(x,w,h); const [lo,hi] = scale(s);
   // candles from consecutive hours
   const bw = w / s.length;
@@ -149,7 +150,7 @@ function shellPanel() {
   const top = [...cs].sort((a,b)=>b.score-a.score)[0];
   if (top) { $('fo-sym').textContent = '$' + top.sym + ' · ' + (top.signal||''); $('fo-n').textContent = (top.score*100).toFixed(1); $('fo-d').textContent = (top.name||'') + (top.mint ? ' · ' + top.mint.slice(0,6) + '…' : ''); }
   $('events').innerHTML = cs.slice(0, 15).map((c,i) => {
-    const ev = c.signal === 'BUY' ? 'ENTRY' : (c.signal === 'WATCH' ? 'WATCH' : 'SKIP');
+    const ev = c.signal === 'BUY' ? 'ENTRY' : (c.signal === 'WATCH' || c.signal === 'PENDING' ? 'WATCH' : 'SKIP');
     const out = c.chg != null ? ' · 1H ' + pct(c.chg,0) : '';
     const chk = (c.checks||[]).map(k => `<span class="chk ${k.ok===true?'y':k.ok===false?'n':'u'}" title="${k.name}"></span>`).join('');
     return `<div class="ev"><div class="a"><span class="t"><span class="k">${String(i+1).padStart(3,'0')}</span> <span class="${ev}">${ev}</span></span><span class="n ${ev}">${(c.score*100).toFixed(1)}</span></div><div class="d">$${c.sym} · ${c.signal==='BUY'?'PAPER BUY AT GRAD':'NO ENTRY'}${out} ${chk}</div></div>`;

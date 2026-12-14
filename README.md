@@ -29,6 +29,6 @@ Not testable with this data: take-profit or trailing exits (the dataset has no h
 
 ## Layout
 - `research/` dataset build, rule search (`backtest.py`) and final model + dashboard export (`train_final.py`)
-- `collector/` live collector run by `.github/workflows/collect.yml` every 10 minutes (GeckoTerminal + pump.fun public data)
+- `collector/` live collector run by `.github/workflows/collect.yml` every 10 minutes (graduations from the public Solana RPC, prices and token info from GeckoTerminal)
 - `docs/` website (GitHub Pages from `/docs`), `docs/data/*.json` data files
 - `android/` WebView app, built by `.github/workflows/build-apk.yml`

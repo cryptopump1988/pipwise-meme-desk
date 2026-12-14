@@ -1,8 +1,8 @@
 """Live collector for Pipwise Meme Desk. Runs on GitHub Actions every ~10 minutes.
 
 Reads public data only (no sign-in, no wallet, no trading):
-  * GeckoTerminal public API  - new PumpSwap pools = pump.fun graduations, prices, token info
-  * pump.fun public coin API  - coin metadata (socials, description), same fields the model was trained on
+  * Solana public RPC          - pump.fun graduations (Migrate transactions of pump.fun's migration account)
+  * GeckoTerminal public API  - prices, liquidity, trades and token info (socials, description, holders)
   * CoinGecko simple price    - SOL/USD for the SOL regime features
 Writes docs/data/live.json (dashboard) and docs/data/state.json (memory between runs).
 Every BUY signal opens a PAPER position at the first price seen and closes it 60 min after graduation.
@@ -53,39 +53,79 @@ def sol_price(st):
     p = (j or {}).get("solana", {}).get("usd")
     if p:
         st["sol"][str((NOW // 3600) * 3600)] = p
+    if len(st["sol"]) < 26:  # backfill hourly history so the 6h/24h SOL features work from the first run
+        h = get("https://api.coingecko.com/api/v3/coins/solana/market_chart", {"vs_currency": "usd", "days": 3})
+        for ts, px in (h or {}).get("prices", []):
+            k = str((int(ts / 1000) // 3600) * 3600)
+            st["sol"].setdefault(k, px)
     # keep 3 days
     st["sol"] = {k: v for k, v in st["sol"].items() if int(k) > NOW - 3 * 86400}
     return p
 
 GAP = 6.5  # seconds between GeckoTerminal calls (free tier allows ~10 per minute)
-SCAN = {"pages": 0, "oldest": None, "stop_at": NOW - 1800}
+SCAN = {"pages": 0, "oldest": None, "stop_at": NOW - 3600, "sigs": 0, "src": "solana-rpc"}
+RPC = "https://api.mainnet-beta.solana.com"
+MIGRATOR = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"  # pump.fun's migration account (signs every graduation)
+WSOL = "So11111111111111111111111111111111111111112"
 
-def new_graduations():
-    """New PumpSwap pools whose base token is a pump.fun mint (address ends with 'pump')."""
+def rpc(method, params, tries=3):
+    for i in range(tries):
+        try:
+            r = requests.post(RPC, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=25)
+            if r.status_code == 429:
+                log.append(f"429 rpc {method}"); time.sleep(8); continue
+            j = r.json()
+            if "result" in j:
+                return j["result"]
+            log.append(f"rpc {method} {str(j.get('error'))[:80]}")
+        except Exception as e:
+            log.append(f"err rpc {method} {type(e).__name__}")
+        time.sleep(2)
+    return None
+
+def new_graduations(st):
+    """Every pump.fun graduation: successful 'Migrate' transactions signed by pump.fun's migration account."""
+    done = st.setdefault("grad_sigs", {})
+    sigs = rpc("getSignaturesForAddress", [MIGRATOR, {"limit": 1000}]) or []
+    SCAN["sigs"] = len(sigs)
+    if sigs:
+        SCAN["oldest"] = min(x.get("blockTime") or NOW for x in sigs)
     found = []
-    for page in range(1, 16):
-        j = get(f"{GT}/networks/solana/new_pools", {"page": page, "include": "base_token,dex"})
-        if not j or not j.get("data"):
-            break
-        for p in j["data"]:
-            a, rel = p.get("attributes", {}), p.get("relationships", {})
-            dex = (rel.get("dex", {}).get("data") or {}).get("id", "")
-            base = (rel.get("base_token", {}).get("data") or {}).get("id", "").replace("solana_", "")
-            if dex != "pumpswap" or not base.endswith("pump"):  # PumpSwap pool of a pump.fun mint = graduation
-                continue
-            created = int(pd.Timestamp(a.get("pool_created_at")).timestamp()) if a.get("pool_created_at") else NOW
-            found.append({"mint": base, "pool": a.get("address"), "mig_ts": created, "dex": dex,
-                          "price": float(a.get("base_token_price_usd") or 0), "name": a.get("name", ""),
-                          "liq": float(a.get("reserve_in_usd") or 0), "fdv": float(a.get("fdv_usd") or 0),
-                          "tx5": (a.get("transactions") or {}).get("m5", {}), "vol5": float((a.get("volume_usd") or {}).get("m5") or 0)})
-        ts = [int(pd.Timestamp(p["attributes"]["pool_created_at"]).timestamp()) for p in j["data"] if p.get("attributes", {}).get("pool_created_at")]
-        if ts:
-            SCAN["oldest"] = min(ts)
-        SCAN["pages"] = page
-        if ts and min(ts) < SCAN["stop_at"]:
-            break
-        time.sleep(GAP)
+    for x in sigs:
+        t = x.get("blockTime") or 0
+        if x.get("err") is not None or t < SCAN["stop_at"] or x["signature"] in done:
+            continue
+        done[x["signature"]] = t
+        tx = rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        time.sleep(0.3)
+        m = (tx or {}).get("meta") or {}
+        if not any("Instruction: Migrate" in l for l in (m.get("logMessages") or [])):
+            continue
+        mints = {b["mint"] for b in m.get("postTokenBalances") or []} - {WSOL}
+        mint = next((q for q in mints if q.endswith("pump")), next(iter(mints), None))
+        if mint:
+            found.append({"mint": mint, "mig_ts": t, "sig": x["signature"]})
+    st["grad_sigs"] = {k: v for k, v in done.items() if v > NOW - 3 * 3600}
+    SCAN["pages"] = len(found)
     return found
+
+def token_market(mints):
+    """Price, liquidity and 5-minute trades for each mint from GeckoTerminal (30 mints per call)."""
+    out = {}
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        j = get(f"{GT}/networks/solana/tokens/multi/{','.join(chunk)}", {"include": "top_pools"})
+        pools = {p["id"]: p.get("attributes", {}) for p in (j or {}).get("included", []) or [] if p.get("type") == "pool"}
+        for tkn in (j or {}).get("data", []) or []:
+            a = tkn.get("attributes", {})
+            tp = ((tkn.get("relationships", {}).get("top_pools") or {}).get("data") or [])
+            pa = pools.get(tp[0]["id"], {}) if tp else {}
+            out[a.get("address")] = {"price": float(a.get("price_usd") or 0), "name": a.get("name") or "", "symbol": a.get("symbol") or "",
+                                     "pool": pa.get("address"), "liq": float(pa.get("reserve_in_usd") or a.get("total_reserve_in_usd") or 0),
+                                     "fdv": float(a.get("fdv_usd") or 0), "tx5": (pa.get("transactions") or {}).get("m5", {}),
+                                     "vol5": float((pa.get("volume_usd") or {}).get("m5") or 0)}
+        time.sleep(GAP)
+    return out
 
 def pump_meta(mint):
     j = get(f"{PUMP}/coins/{mint}", tries=1)
@@ -180,8 +220,13 @@ def run(probe=False):
     st = load_state()
     st["runs"] += 1
     sol = sol_price(st)
-    SCAN["stop_at"] = min(st.get("last_scan", NOW - 1800), NOW - 600) - 120
-    grads = new_graduations()
+    SCAN["stop_at"] = NOW - 3600 if "grad_sigs" not in st else min(st.get("last_scan", NOW - 3600), NOW - 600) - 300
+    grads = new_graduations(st)
+    fresh = [c["mint"] for c in st["coins"].values() if NOW - c["mig_ts"] <= HOLD_SEC + 900]
+    mk = token_market(list(dict.fromkeys([g["mint"] for g in grads] + fresh)))
+    for g in grads:
+        g.update({"price": 0.0, "name": "", "pool": None, "liq": 0.0, "fdv": 0.0, "tx5": {}, "vol5": 0.0, "dex": "pumpswap"})
+        g.update(mk.get(g["mint"]) or {})
     st["last_scan"] = NOW
     if probe:
         sample = {"new_pools_first": grads[:3], "n": len(grads)}
@@ -195,26 +240,26 @@ def run(probe=False):
         return
 
     # 1) register new graduations
-    budget = 8  # metadata look-ups per run (GeckoTerminal free tier is ~30 calls/min)
+    budget = 8  # metadata look-ups per run (GeckoTerminal free tier is ~30 calls/min), newest coins first
+    meta_for = {g["mint"] for g in sorted(grads, key=lambda x: -x["mig_ts"])[:budget]}
     for g in sorted(grads, key=lambda x: x["mig_ts"]):
         c = st["coins"].get(g["mint"])
         if c:
             c.update({k: g[k] for k in ("liq", "fdv", "tx5", "vol5")})
             continue
         c = dict(g, first_seen=NOW, entry_price=g["price"], path=[[NOW, g["price"]]])
-        if budget > 0:
-            c["meta"] = None
+        c["meta"] = None
+        if g["mint"] in meta_for:
             c["gt"] = gt_info(g["mint"]) or {}
             if c["gt"]:
                 c["meta"] = {k: c["gt"].get(k) for k in ("name", "symbol", "description", "twitter", "telegram", "website")}
-            budget -= 1
             time.sleep(GAP)
         f = features(c, st)
         X = pd.DataFrame([f])[FEATS]
         c["feat"] = {k: (None if isinstance(v, float) and math.isnan(v) else v) for k, v in f.items()}
         c["score"] = float(M["model"].predict_proba(X)[:, 1][0])
         delay = NOW - c["mig_ts"]
-        c["signal"] = "BUY" if (c["score"] >= THR and delay <= MAX_ENTRY_DELAY and c["entry_price"] > 0) else ("WATCH" if c["score"] >= WATCH else "SKIP")
+        c["signal"] = ("BUY" if c["entry_price"] > 0 else "PENDING") if (c["score"] >= THR and delay <= MAX_ENTRY_DELAY) else ("WATCH" if c["score"] >= WATCH else "SKIP")
         c["checks"] = checks(c)
         sym = ((c.get("meta") or {}).get("symbol") or "").upper().strip()
         if sym:
@@ -226,10 +271,25 @@ def run(probe=False):
             st["paper"]["cash"] -= PAPER_SIZE
 
     # 2) update prices of everything younger than 75 min, settle 1h outcomes and paper trades
-    live = [c for c in st["coins"].values() if NOW - c["mig_ts"] <= HOLD_SEC + 900 and c.get("pool")]
-    px = pool_prices([c["pool"] for c in live])
+    live = [c for c in st["coins"].values() if NOW - c["mig_ts"] <= HOLD_SEC + 900]
     for c in live:
-        p = px.get(c["pool"])
+        q = mk.get(c["mint"]) or {}
+        p = q.get("price")
+        if q:
+            c.update({k: q[k] for k in ("liq", "fdv", "tx5", "vol5") if k in q})
+            if q.get("pool"):
+                c["pool"] = q["pool"]
+        if c.get("signal") == "PENDING" and NOW - c["mig_ts"] > MAX_ENTRY_DELAY:
+            c["signal"] = "WATCH"  # no price inside the entry window: no paper trade
+        if c.get("signal") == "PENDING":  # model said BUY but there was no price yet
+            if p:
+                c.update({"signal": "BUY", "entry_price": p, "path": [[NOW, p]]})
+                sym = ((c.get("meta") or {}).get("symbol") or c.get("name") or "").upper()
+                st["paper"]["open"].append({"mint": c["mint"], "sym": sym, "entry": p, "t_in": NOW, "mig_ts": c["mig_ts"], "score": c["score"], "size": PAPER_SIZE})
+                st["paper"]["cash"] -= PAPER_SIZE
+            continue
+        if c.get("entry_price", 0) <= 0 and p:
+            c["entry_price"] = p  # first price seen (used only for the 1-hour outcome)
         if p:
             c["path"].append([NOW, p]); c["last_price"] = p
             if c.get("ret1h") is None and NOW - c["mig_ts"] >= HOLD_SEC and c["entry_price"] > 0:
