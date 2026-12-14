@@ -1,0 +1,78 @@
+{
+ "new_pools_first": [
+  {
+   "mint": "9hYjyujrSerTMkMgnRtnPUcKgtaWpKaxhSefAotrpump",
+   "pool": "ChW4EiCCNCcGNTpjp1gxZhsEAqLsEqgX6f6R1AjhiiMN",
+   "mig_ts": 1797270588,
+   "dex": "pump-fun",
+   "price": 2.2223944896425273e-06,
+   "name": "MIM / SOL",
+   "liq": 0.0,
+   "fdv": 2222.39449,
+   "tx5": {
+    "buys": 1,
+    "sells": 0,
+    "buyers": 1,
+    "sellers": 0,
+    "unique_traders": 1
+   },
+   "vol5": 5.6327104262
+  },
+  {
+   "mint": "DYTfCHzbCKvEBjiu4TjwK1NQqj4gy3vE5YNVDWMGpump",
+   "pool": "BNQPXpKqWxaxy1zRtHUkHXezibMdrnUYUVTGMvMUPooG",
+   "mig_ts": 1797270583,
+   "dex": "pump-fun",
+   "price": 1.6030902603708075e-06,
+   "name": "wApe / SOL",
+   "liq": 1271.22688852359,
+   "fdv": 3220.420242,
+   "tx5": {
+    "buys": 1,
+    "sells": 0,
+    "buyers": 1,
+    "sellers": 0,
+    "unique_traders": 1
+   },
+   "vol5": 16.8198560369
+  },
+  {
+   "mint": "6EKdACjfSVjkstBzevZ4xnDEShppHu1k18m2SyhQpump",
+   "pool": "BhbBFqN8yHvzeAtErvY2wv1iuunequizBK2Dat3iH5pJ",
+   "mig_ts": 1797270582,
+   "dex": "pump-fun",
+   "price": 1.4836039307547105e-06,
+   "name": "FHC / SOL",
+   "liq": 995.308180122858,
+   "fdv": 3198.076618,
+   "tx5": {
+    "buys": 1,
+    "sells": 0,
+    "buyers": 1,
+    "sellers": 0,
+    "unique_traders": 1
+   },
+   "vol5": 4.9955365492
+  }
+ ],
+ "n": 122,
+ "pump_meta": null,
+ "gt_info": {
+  "name": "magic internet model",
+  "symbol": "MIM",
+  "description": "",
+  "twitter": "https://x.com/Kalshi/status/2132532144819835340",
+  "telegram": "",
+  "website": "",
+  "holders": null,
+  "top10": null,
+  "gt_score": 20.77922077922078,
+  "mint_auth": "no",
+  "freeze_auth": "no",
+  "src": "geckoterminal"
+ },
+ "sol": 56.9,
+ "log": [
+  "404 https://frontend-api-v3.pump.fun/coins/9hYjyujrSerTMkMgnRtnPUcKgtaWpKaxhSefAotrpump"
+ ]
+}
