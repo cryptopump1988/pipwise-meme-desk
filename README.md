@@ -2,7 +2,7 @@
 
 Pump.fun graduation screener with a backtested entry filter, a live **paper** collector on GitHub Actions, a website (GitHub Pages) and an Android APK. Paper signals only: nothing here buys, sells or connects a wallet.
 
-- Website: https://cryptopump1988.github.io/pipwise-meme-desk/
+- Website: https://cryptopump1988.github.io/pipwise-meme-desk/docs/
 - APK: https://github.com/cryptopump1988/pipwise-meme-desk/releases/latest/download/pipwise-meme-desk.apk
 
 ## Strategy: Graduation Sniper v1

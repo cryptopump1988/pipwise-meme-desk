@@ -1,6 +1,6 @@
 /* Pipwise Meme Desk - dashboard. Paper signals only. */
 const C = {g:'#36e39a', g2:'#1f9e68', r:'#ff4d6a', a:'#f2b134', b:'#4aa3ff', c:'#45e0d0', p:'#9d8cff', t:'#cfd8e3', d:'#6b7a8f', l:'#1a2433'};
-const REMOTE = 'https://cryptopump1988.github.io/pipwise-meme-desk/data/';
+const REMOTE = 'https://raw.githubusercontent.com/cryptopump1988/pipwise-meme-desk/main/docs/data/';
 const RAW = 'https://raw.githubusercontent.com/cryptopump1988/pipwise-meme-desk/main/docs/data/';
 const $ = id => document.getElementById(id);
 const pct = (x, d=1) => x==null||isNaN(x) ? '—' : (x>=0?'+':'') + (x*100).toFixed(d) + '%';
