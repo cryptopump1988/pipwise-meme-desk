@@ -1,78 +1,55 @@
 {
- "new_pools_first": [
-  {
-   "mint": "9hYjyujrSerTMkMgnRtnPUcKgtaWpKaxhSefAotrpump",
-   "pool": "ChW4EiCCNCcGNTpjp1gxZhsEAqLsEqgX6f6R1AjhiiMN",
-   "mig_ts": 1797270588,
-   "dex": "pump-fun",
-   "price": 2.2223944896425273e-06,
-   "name": "MIM / SOL",
-   "liq": 0.0,
-   "fdv": 2222.39449,
-   "tx5": {
-    "buys": 1,
-    "sells": 0,
-    "buyers": 1,
-    "sellers": 0,
-    "unique_traders": 1
-   },
-   "vol5": 5.6327104262
-  },
-  {
-   "mint": "DYTfCHzbCKvEBjiu4TjwK1NQqj4gy3vE5YNVDWMGpump",
-   "pool": "BNQPXpKqWxaxy1zRtHUkHXezibMdrnUYUVTGMvMUPooG",
-   "mig_ts": 1797270583,
-   "dex": "pump-fun",
-   "price": 1.6030902603708075e-06,
-   "name": "wApe / SOL",
-   "liq": 1271.22688852359,
-   "fdv": 3220.420242,
-   "tx5": {
-    "buys": 1,
-    "sells": 0,
-    "buyers": 1,
-    "sellers": 0,
-    "unique_traders": 1
-   },
-   "vol5": 16.8198560369
-  },
-  {
-   "mint": "6EKdACjfSVjkstBzevZ4xnDEShppHu1k18m2SyhQpump",
-   "pool": "BhbBFqN8yHvzeAtErvY2wv1iuunequizBK2Dat3iH5pJ",
-   "mig_ts": 1797270582,
-   "dex": "pump-fun",
-   "price": 1.4836039307547105e-06,
-   "name": "FHC / SOL",
-   "liq": 995.308180122858,
-   "fdv": 3198.076618,
-   "tx5": {
-    "buys": 1,
-    "sells": 0,
-    "buyers": 1,
-    "sellers": 0,
-    "unique_traders": 1
-   },
-   "vol5": 4.9955365492
-  }
- ],
- "n": 122,
- "pump_meta": null,
- "gt_info": {
-  "name": "magic internet model",
-  "symbol": "MIM",
-  "description": "",
-  "twitter": "https://x.com/Kalshi/status/2132532144819835340",
-  "telegram": "",
-  "website": "",
-  "holders": null,
-  "top10": null,
-  "gt_score": 20.77922077922078,
-  "mint_auth": "no",
-  "freeze_auth": "no",
-  "src": "geckoterminal"
+ "gt_new_pools_dex_counts": {
+  "pumpswap": 1,
+  "pump-fun": 79
  },
- "sol": 56.9,
- "log": [
-  "404 https://frontend-api-v3.pump.fun/coins/9hYjyujrSerTMkMgnRtnPUcKgtaWpKaxhSefAotrpump"
- ]
+ "gt_new_pools_dex_example": {
+  "pumpswap": "WEIGHTS / SOL",
+  "pump-fun": "KNTX / SOL"
+ },
+ "gt_pumpswap_pools": {
+  "status": 429,
+  "len": 272,
+  "head": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits and use the onchain endpoints: https://docs.coingecko.com/reference/endpoint-overview\"}}"
+ },
+ "gt_dexes_p1": {
+  "status": 200,
+  "len": 2872,
+  "head": "{\"data\":[{\"id\":\"raydium\",\"type\":\"dex\",\"attributes\":{\"name\":\"Raydium\"}},{\"id\":\"orca\",\"type\":\"dex\",\"attributes\":{\"name\":\"Orca\"}},{\"id\":\"raydium-clmm\",\"type\":\"dex\",\"attributes\":{\"name\":\"Raydium (CLMM)\"}},{\"id\":\"fluxbeam\",\"type\":\"dex\",\"attributes\":{\"name\":\"FluxBeam\"}},{\"id\":\"meteora\",\"type\":\"dex\",\"attributes\":{\"name\":\"Meteora\"}},{\"id\":\"dexlab\",\"type\":\"dex\",\"attributes\":{\"name\":\"Dexlab\"}},{\"id\":\"daos-fun\",\"type\":\"dex\",\"attributes\":{\"name\":\"Daos.fun\"}},{\"id\":\"pumpswap\",\"type\":\"dex\",\"attributes\":{\"name\":\"PumpSwap\"}},{\"id\":\"virtuals-solana\",\"type\":\"dex\",\"attributes\":{\"name\":\"Virtuals (Solana)\"}},{\"id\":\"boop-fun\",\"type\":\"dex\",\"attributes\":{\"name\":\"Boop.fun\"}},{\"id\":\"saros-amm\",\"type\":\"dex\",\"attributes\":{\"name\":\"Saros AMM\"}},{\"id\":\"meteora-dbc\",\"type\":\"dex\",\"attributes\":{\"name\":\"Meteora DBC\"}},{\"id\":\"byreal\",\"type\":\"dex\",\"attributes\":{\"name\":\"Byreal\"}},{\"id\":\"pancakeswap-v3-solana\",\"type\":\"dex\",\"attributes\":{\"name\":\"Pancakeswap V3 (Solana)\"}},{\"id\":\"meteora-damm-v2\",\"type\":\"dex\",\"attributes\":{\"name\":\"Meteora DAMM V2\"}},{\"id\":\"raydium-launchlab\",\"type\":\"dex\",\"attributes\":{\"name\":\"Raydium Launchlab\"}},{\"id\":\"pump-fun\",\"type\":\"dex\",\"attributes\":{\"name\":\"Pump.fun\"}},{\"id\":\"saros-dlmm\",\"type\":\"dex\",\"attributes\":{\"name\":\"Saros DLMM\"}},{\"id\":\"wavebreak\",\"type\":\"dex\",\"attributes\":{\"name\":\"Wavebreak\"}},{\"id\":\"heaven\",\"type\":\"dex\",\"attributes\":{\"name\":\"Heaven\"}},{\"id\":\"token-mill\",\"type\":\"dex\",\"attributes\":{\"name\":\"Token Mill\"}},{\"id\":\"defituna\",\"type\":\"dex\",\"attributes\":{\"name\":\"DeFiTuna\"}},{\"i"
+ },
+ "gt_dexes_p2": {
+  "status": 429,
+  "len": 272,
+  "head": "{\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits and use the onchain endpoints: https://docs.coingecko.com/reference/endpoint-overview\"}}"
+ },
+ "pump_v3_complete": {
+  "status": 404,
+  "len": 293,
+  "head": "{\"statusCode\":404,\"timestamp\":\"2026-12-14T17:55:37.839Z\",\"path\":\"/coins?complete=true&includeNsfw=true&limit=5&offset=0&order=DESC&sort=last_trade_timestamp\",\"message\":\"Cannot GET /coins?complete=true&includeNsfw=true&limit=5&offset=0&order=DESC&sort=last_trade_timestamp\",\"error\":\"Not Found\"}"
+ },
+ "pump_v3_list": {
+  "status": 404,
+  "len": 261,
+  "head": "{\"statusCode\":404,\"timestamp\":\"2026-12-14T17:55:40.156Z\",\"path\":\"/coins?includeNsfw=false&limit=3&offset=0&order=DESC&sort=created_timestamp\",\"message\":\"Cannot GET /coins?includeNsfw=false&limit=3&offset=0&order=DESC&sort=created_timestamp\",\"error\":\"Not Found\"}"
+ },
+ "pump_adv_graduated": {
+  "status": 530,
+  "len": 783,
+  "head": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",\"status\":530,\"detail\":\"Cloudflare is unable to resolve the origin DNS for this domain. The DNS A, AAAA, or CNAME record is missing or returns NXDOMAIN.\",\"instance\":\"a69f14be3ac4db8c\",\"error_code\":1016,\"error_name\":\"origin_dns_error\",\"error_category\":\"dns\",\"ray_id\":\"a69f14be3ac4db8c\",\"timestamp\":\"2026-12-14T17:55:42Z\",\"zone\":\"advanced-api-v2.pump.fun\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** The site owner must fix the DNS configuration in the Cloudflare dashboard.\",\"footer\":\"This error was generated by Cloudflare on behalf of the website owner.\"}\n"
+ },
+ "pump_v1_list": {
+  "status": 530,
+  "len": 780,
+  "head": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/\",\"title\":\"Error 1016: Origin DNS error\",\"status\":530,\"detail\":\"Cloudflare is unable to resolve the origin DNS for this domain. The DNS A, AAAA, or CNAME record is missing or returns NXDOMAIN.\",\"instance\":\"a69f14cc9cec57bf\",\"error_code\":1016,\"error_name\":\"origin_dns_error\",\"error_category\":\"dns\",\"ray_id\":\"a69f14cc9cec57bf\",\"timestamp\":\"2026-12-14T17:55:44Z\",\"zone\":\"frontend-api.pump.fun\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** The site owner must fix the DNS configuration in the Cloudflare dashboard.\",\"footer\":\"This error was generated by Cloudflare on behalf of the website owner.\"}\n"
+ },
+ "dexs_search_pumpswap": {
+  "status": 200,
+  "len": 41782,
+  "head": "{\"schemaVersion\":\"1.0.0\",\"pairs\":[{\"chainId\":\"solana\",\"dexId\":\"pumpswap\",\"url\":\"https://dexscreener.com/solana/a6khmifzn9am7vkbtvp4fzny9bco2jp63r9dphaw1vrq\",\"pairAddress\":\"A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq\",\"baseToken\":{\"address\":\"NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump\",\"name\":\"\u30d1\u30f3\u30c1\",\"symbol\":\"Punch\"},\"quoteToken\":{\"address\":\"So11111111111111111111111111111111111111112\",\"name\":\"Wrapped SOL\",\"symbol\":\"SOL\"},\"priceNative\":\"0.00003073\",\"priceUsd\":\"0.001747\",\"txns\":{\"m5\":{\"buys\":7,\"sells\":6},\"h1\":{\"buys\":168,\"sells\":129},\"h6\":{\"buys\":1834,\"sells\":1729},\"h24\":{\"buys\":10914,\"sells\":8189}},\"volume\":{\"h24\":2030401.27,\"h6\":378806.22,\"h1\":25626.72,\"m5\":1123.94},\"priceChange\":{\"m5\":-1.38,\"h1\":-3.87,\"h6\":-1.1,\"h24\":-23.22},\"liquidity\":{\"base\":83986587,\"quote\":2562.9823,\"usd\":292514.25},\"fdv\":1747181,\"marketCap\":1747181,\"pairCreatedAt\":1770282065000,\"info\":{\"imageUrl\":\"https://cdn.dexscreener.com/cms/images/CVi3QwMQm9r2tYOk?width=800&height=800&quality=95&format=auto\",\"header\":\"https://cdn.dexscreener.com/cms/images/mM5CqMuHmea1Phkb?width=1500&height=500&quality=95&format=auto\",\"openGraph\":\"https://cdn.dexscreener.com/token-images/og/solana/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump?timestamp=1797270900000\",\"websites\":[{\"url\":\"https://punchonsolana.live/\",\"label\":\"Website\"}],\"socials\":[{\"url\":\"https://x.com/punch_on_sol\",\"type\":\"twitter\"},{\"url\":\"https://t.me/PUNCHPORTAL\",\"type\":\"telegram\"}]}},{\"chainId\":\"solana\",\"dexId\":\"pumpswap\",\"url\":\"https://dexscreener.com/solana/7qg"
+ },
+ "coingecko_sol": {
+  "status": 200,
+  "len": 24,
+  "head": "{\"solana\":{\"usd\":56.88}}"
+ }
 }
