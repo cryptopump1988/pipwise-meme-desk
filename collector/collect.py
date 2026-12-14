@@ -96,7 +96,7 @@ def new_graduations(st):
         if x.get("err") is not None or t < SCAN["stop_at"] or x["signature"] in done:
             continue
         tx = rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}], tries=2)
-        time.sleep(0.3)
+        time.sleep(0.6)
         if not tx:
             continue  # try again next run
         done[x["signature"]] = t
