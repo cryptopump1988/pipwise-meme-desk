@@ -32,7 +32,7 @@ def get(url, params=None, tries=3):
         try:
             r = requests.get(url, params=params, headers=HDR, timeout=20)
             if r.status_code == 429:
-                time.sleep(15); continue
+                log.append(f"429 {url[:70]}"); time.sleep(25); continue
             if r.ok:
                 return r.json()
             log.append(f"{r.status_code} {url[:90]}")
@@ -57,10 +57,13 @@ def sol_price(st):
     st["sol"] = {k: v for k, v in st["sol"].items() if int(k) > NOW - 3 * 86400}
     return p
 
+GAP = 6.5  # seconds between GeckoTerminal calls (free tier allows ~10 per minute)
+SCAN = {"pages": 0, "oldest": None, "stop_at": NOW - 1800}
+
 def new_graduations():
     """New PumpSwap pools whose base token is a pump.fun mint (address ends with 'pump')."""
     found = []
-    for page in range(1, 11):
+    for page in range(1, 16):
         j = get(f"{GT}/networks/solana/new_pools", {"page": page, "include": "base_token,dex"})
         if not j or not j.get("data"):
             break
@@ -68,17 +71,20 @@ def new_graduations():
             a, rel = p.get("attributes", {}), p.get("relationships", {})
             dex = (rel.get("dex", {}).get("data") or {}).get("id", "")
             base = (rel.get("base_token", {}).get("data") or {}).get("id", "").replace("solana_", "")
-            if "pump" not in dex or not base.endswith("pump"):
+            if dex != "pumpswap" or not base.endswith("pump"):  # PumpSwap pool of a pump.fun mint = graduation
                 continue
             created = int(pd.Timestamp(a.get("pool_created_at")).timestamp()) if a.get("pool_created_at") else NOW
             found.append({"mint": base, "pool": a.get("address"), "mig_ts": created, "dex": dex,
                           "price": float(a.get("base_token_price_usd") or 0), "name": a.get("name", ""),
                           "liq": float(a.get("reserve_in_usd") or 0), "fdv": float(a.get("fdv_usd") or 0),
                           "tx5": (a.get("transactions") or {}).get("m5", {}), "vol5": float((a.get("volume_usd") or {}).get("m5") or 0)})
-        oldest = min((f["mig_ts"] for f in found), default=NOW)
-        if oldest < NOW - 2 * 3600:
+        ts = [int(pd.Timestamp(p["attributes"]["pool_created_at"]).timestamp()) for p in j["data"] if p.get("attributes", {}).get("pool_created_at")]
+        if ts:
+            SCAN["oldest"] = min(ts)
+        SCAN["pages"] = page
+        if ts and min(ts) < SCAN["stop_at"]:
             break
-        time.sleep(2.2)
+        time.sleep(GAP)
     return found
 
 def pump_meta(mint):
@@ -117,7 +123,7 @@ def pool_prices(pools):
                 out[a["address"]] = float(a.get("base_token_price_usd") or 0)
             except Exception:
                 pass
-        time.sleep(2.2)
+        time.sleep(GAP)
     return out
 
 # ---------------- features (same definitions as research/build_dataset.py) ----------------
@@ -174,7 +180,9 @@ def run(probe=False):
     st = load_state()
     st["runs"] += 1
     sol = sol_price(st)
+    SCAN["stop_at"] = min(st.get("last_scan", NOW - 1800), NOW - 600) - 120
     grads = new_graduations()
+    st["last_scan"] = NOW
     if probe:
         sample = {"new_pools_first": grads[:3], "n": len(grads)}
         if grads:
@@ -187,7 +195,7 @@ def run(probe=False):
         return
 
     # 1) register new graduations
-    budget = 14  # metadata look-ups per run (GeckoTerminal free tier is ~30 calls/min)
+    budget = 8  # metadata look-ups per run (GeckoTerminal free tier is ~30 calls/min)
     for g in sorted(grads, key=lambda x: x["mig_ts"]):
         c = st["coins"].get(g["mint"])
         if c:
@@ -195,12 +203,12 @@ def run(probe=False):
             continue
         c = dict(g, first_seen=NOW, entry_price=g["price"], path=[[NOW, g["price"]]])
         if budget > 0:
-            c["meta"] = pump_meta(g["mint"])
+            c["meta"] = None
             c["gt"] = gt_info(g["mint"]) or {}
-            if not c["meta"] and c["gt"]:
+            if c["gt"]:
                 c["meta"] = {k: c["gt"].get(k) for k in ("name", "symbol", "description", "twitter", "telegram", "website")}
             budget -= 1
-            time.sleep(2.2)
+            time.sleep(GAP)
         f = features(c, st)
         X = pd.DataFrame([f])[FEATS]
         c["feat"] = {k: (None if isinstance(v, float) and math.isnan(v) else v) for k, v in f.items()}
@@ -274,7 +282,9 @@ def write_live(st, sol):
                       "avg_loss": float(np.mean([p["ret"] for p in closed if p["ret"] <= 0])) if len(wins) < len(closed) else None,
                       "open": st["paper"]["open"], "recent": closed[-25:][::-1], "hist": hist,
                       "curve": np.cumsum([p["pnl"] for p in closed[-300:]]).round(2).tolist() if closed else []},
-            "coins": rows, "log": log[-20:]}
+            "coins": rows, "log": log[-20:],
+            "scan": {"pages": SCAN["pages"], "window_min": round((NOW - SCAN["oldest"]) / 60, 1) if SCAN["oldest"] else None,
+                     "gap_ok": bool(SCAN["oldest"] and SCAN["oldest"] <= SCAN["stop_at"])}}
     json.dump(live, open(LIVE_F, "w"), default=float)
     print(f"run {st['runs']}: grads seen {len(st['coins'])}, open {len(st['paper']['open'])}, closed {len(closed)}, log {log[-5:]}")
 
