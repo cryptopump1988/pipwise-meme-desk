@@ -1,0 +1,40 @@
+name: build-apk
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", "docs/index.html", "docs/app.js", "docs/style.css", ".github/workflows/build-apk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Bundle the dashboard into the app
+        run: |
+          mkdir -p android/app/src/main/assets/www/data
+          cp docs/index.html docs/app.js docs/style.css android/app/src/main/assets/www/
+          cp docs/data/backtest.json android/app/src/main/assets/www/data/
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Rename
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk pipwise-meme-desk.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipwise-meme-desk-apk
+          path: pipwise-meme-desk.apk
+      - name: Publish to the apk-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Pipwise Meme Desk APK" --notes "Android app for the Pipwise Meme Desk dashboard. Paper signals only." --latest
+          gh release upload apk-latest pipwise-meme-desk.apk --clobber

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIPWISE // PUMP.FUN BOT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="logo">PW</div>
+    <div class="ttl">
+      <div class="sub">● <b>GRADUATION ENTRY</b> · HOLD 60 MIN</div>
+      <div class="main">PIPWISE <span>// PUMP.FUN BOT</span></div>
+    </div>
+    <span class="mode" id="mode">BACKTEST REPLAY</span>
+    <div class="hstats">
+      <div class="hs"><div class="k">SOL<i>SPOT</i></div><div class="v" id="h-sol">—</div></div>
+      <div class="hs"><div class="k">SCORE</div><div class="v" id="h-score">—</div></div>
+      <div class="hs"><div class="k">BUY LINE</div><div class="v" id="h-thr">—</div></div>
+      <div class="hs"><div class="k">MODEL EDGE</div><div class="v" id="h-edge">—</div></div>
+      <div class="clock" id="clock">--:--:-- UTC</div>
+    </div>
+  </div>
+  <!-- LIVE FEED -->
+  <div class="tick"><div class="lf">● LIVE FEED</div><div style="overflow:hidden;flex:1"><div class="tape" id="tape"></div></div></div>
+
+  <!-- ROW 1 -->
+  <div class="row r1">
+    <!-- WALLET -->
+    <div class="p">
+      <div class="ph"><b>WALLET · PAPER-01</b><span class="tag">PAPER ONLY</span></div>
+      <div class="k">PAPER · $10,000 START <span class="live" id="w-mode">REPLAY</span></div>
+      <div class="k" style="margin-top:8px">ALL-TIME PNL</div>
+      <div class="big" id="w-pnl">+$0</div>
+      <div class="k">▲ AVG TRADE <span class="v" id="w-avg">—</span></div>
+      <div class="kv3">
+        <div><div class="k">TRADES/DAY</div><div class="v" id="w-tpd">—</div></div>
+        <div><div class="k">WIN RATE</div><div class="v gv" id="w-wr">—</div></div>
+        <div><div class="k">HOLD</div><div class="v">T-60M</div></div>
+      </div>
+      <div class="k">NOT-RUG PICKS <span class="av" id="w-safe">—</span> <span class="badge" id="w-base">ALL COINS —</span></div>
+      <div class="ph" style="margin-top:10px"><b>PnL PER TRADE</b><span class="tag g">● LIVE</span></div>
+      <div class="split"><canvas id="c-hist" height="110"></canvas>
+        <div class="side"><div><div class="k">AVG WIN</div><div class="v gv" id="w-aw">—</div></div><div><div class="k">AVG LOSS</div><div class="v rv" id="w-al">—</div></div><div><div class="k">MEDIAN</div><div class="v" id="w-med">—</div></div></div></div>
+    </div>
+
+    <!-- PRICING EDGE + MODEL-BOOK OPPORTUNITIES -->
+    <div class="stack">
+      <div class="p">
+        <div class="ph"><b>PRICING EDGE</b><span class="tag">SCORE − BUY LINE</span></div>
+        <div class="split" style="grid-template-columns:1fr 100px"><canvas id="c-edge" height="150"></canvas>
+          <div class="side"><div><div class="k">MODEL EDGE</div><div class="v gv" id="e-edge">—</div></div><div><div class="k">Z · AUC</div><div class="v gv" id="e-auc">—</div></div><div><div class="k">BUY LINE</div><div class="v bv" id="e-thr">—</div></div><div><div class="k">EDGE AT FILL</div><div class="v av" id="e-fill">—</div></div></div></div>
+      </div>
+      <div class="p">
+        <div class="ph"><b>MODEL-BOOK OPPORTUNITIES</b><span class="tag">REGIME · ROLLING 400 GRADS</span></div>
+        <div class="split" style="grid-template-columns:1fr 100px"><canvas id="c-regime" height="150"></canvas>
+          <div class="side"><div><div class="k">EDGE ZONES</div></div><div><div class="k">SAFE PICKS</div><div class="v" id="o-safe">—</div></div><div><div class="k">PICKS WIN</div><div class="v gv" id="o-pw">—</div></div><div><div class="k">ALL WIN</div><div class="v rv" id="o-aw">—</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- SOL SPOT + LADDER -->
+    <div class="p">
+      <div class="ph"><b>SOL SPOT</b><span class="tag">SOL/USD · 1H</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="k">SOL/USD · 1H</span><span class="v" id="s-px">—</span></div>
+      <canvas id="c-sol" height="130"></canvas>
+      <div style="display:flex;justify-content:space-between;margin-top:6px"><span class="badge" style="border-color:var(--blue);color:var(--blue)">PUMPSWAP · GRADS</span><span class="k" id="s-grads">— grads/1h</span></div>
+      <table class="ladder" id="ladder"></table>
+    </div>
+  </div>
+
+  <!-- NEURAL SHELL -->
+  <div class="row"><div class="p">
+    <div class="ph"><b>NEURAL SHELL</b><span class="tag" id="ns-tag">GLOBAL VIEW</span></div>
+    <div class="shell">
+      <div class="inputs">
+        <div class="v" style="font-size:11px">MODEL INPUTS</div><div class="k">PUMP.FUN FEED · GECKOTERMINAL · LAST RUN</div>
+        <div id="inputs"></div>
+      </div>
+      <div class="orbit"><canvas id="c-orbit"></canvas>
+        <div class="cap" style="left:6px;top:4px"><b class="bv">GRADUATION SURVEY</b> · SPLIT SHELL · LEFT = SKIP · RIGHT = BUY/WATCH · THREADS = COINS</div>
+        <div class="cap" style="left:30px;top:40px;line-height:1.6"><b>PIPWISE · GRADUATION SURVEY</b><br><span id="sv1">—</span><br><span id="sv2">—</span></div>
+        <div class="cap" style="left:30px;bottom:10px;line-height:1.6"><b>GRADUATION ENTRY · SMALL SIZE · HOLD 60 MIN</b><br><span id="sv3">—</span></div>
+      </div>
+      <div class="fo">
+        <div class="v" style="font-size:11px">FILL ORBIT</div><div class="k">SCORE · NEWEST ON TOP · LAST 15</div>
+        <div class="slice"><div class="k">TOP</div><div class="s"><div><div class="bv">SLICE</div><div class="v" id="fo-sym" style="font-size:13px">—</div></div><div class="n" id="fo-n">—</div></div><div class="k" id="fo-d">—</div></div>
+        <div id="events"></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- BOTTOM -->
+  <div class="row r3">
+    <div class="p">
+      <div class="ph"><b>QUANT METRICS</b><span class="tag" id="qm-tag">TEST SET</span></div>
+      <div class="q">
+        <div class="box"><div class="h">— WIN RATE BY SCORE DECILE · EDGE CUM.</div><canvas id="c-dec" height="150"></canvas></div>
+        <div class="box ev4"><div class="h">EDGE vs BUY LINE</div>
+          <div class="k">PICKS − ALL WIN</div><div class="v bv" id="q1">—</div>
+          <div class="k">MIN EDGE</div><div class="v" id="q2">—</div>
+          <div class="k">EDGE / TRADE</div><div class="v gv" id="q3">—</div>
+          <div class="k">EDGE · $100</div><div class="v av" id="q4">—</div></div>
+        <div class="box"><div class="h">RECENT PICKS · PNL PER TRADE</div><canvas id="c-bars" height="170"></canvas></div>
+      </div>
+      <div class="q2">
+        <div class="box"><div class="h">5-95% · 25-75% · MEDIAN · 70 PATHS · 100 TRADES</div><canvas id="c-mc" height="170"></canvas></div>
+        <div class="box"><table class="mt" id="mtab"></table></div>
+      </div>
+    </div>
+    <div class="p">
+      <div class="ph"><b>EDGE SIGNIFICANCE</b><span class="tag">● TESTING EDGE</span></div>
+      <div class="e2">
+        <div class="box"><div class="h">PCA · EIGENVALUES · PC1 LOADINGS <span style="float:right" id="pca-a"></span></div><canvas id="c-pca" height="160"></canvas></div>
+        <div class="box"><div class="h">ROLLING CORRELATION · PACE / REGIME / SOL / WIN</div><canvas id="c-corr" height="160"></canvas></div>
+        <div class="box"><div class="h">P&amp;L · FILTERED vs BUY-EVERYTHING <span style="float:right" id="pl-a"></span></div><canvas id="c-pl" height="170"></canvas></div>
+        <div class="box"><div class="h">POSTERIOR · MEAN P&amp;L PER TRADE <span style="float:right" id="post-a"></span></div><canvas id="c-post" height="170"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENER -->
+  <div class="row"><div class="p">
+    <div class="ph"><b>SCREENER · LATEST GRADUATIONS</b><span class="tag g" id="scr-tag">—</span></div>
+    <div style="overflow-x:auto"><table class="scr" id="scr"></table></div>
+  </div></div>
+
+  <div class="foot" id="foot">Paper signals only. Nothing here buys, sells or connects a wallet. Backtest data: MELT dataset (git-disl/MELT, CC BY-NC 4.0), 41,470 pump.fun graduations, Dec 2024 to Feb 2025. Past results do not predict future results; most pump.fun coins lose most of their value within an hour of graduating.</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
