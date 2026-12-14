@@ -1,0 +1,85 @@
+{
+ "gt_pumpswap_pool_created_at_desc": {
+  "status": 400,
+  "len": 172,
+  "head": "{\"errors\":[{\"status\":\"400\",\"title\":\"Invalid sort option. Allowed values: h24_volume_usd_desc, h24_tx_count_desc\"}],\"meta\":{\"ref_id\":\"dda8c26b-6a28-4b47-9088-dc59a3391d58\"}}"
+ },
+ "gt_pumpswap_h24_tx_count_desc": {
+  "status": 200,
+  "len": 32627,
+  "head": "{\"data\":[{\"id\":\"solana_Fcce9NqZooYtsZH3FZNeCafKFzMCjyF5eQEwsFp7y1me\",\"type\":\"pool\",\"attributes\":{\"base_token_price_usd\":\"2.3659827213364879755353185968410367522371130855927986880987339\",\"base_token_price_native_currency\":\"0.0416673505275498\",\"quote_token_price_usd\":\"56.78294849396176430315326550290488804518714991\",\"quote_token_price_native_currency\":\"1.0\",\"base_token_price_quote_token\":\"0.04166735053\",\"quote_token_price_base_token\":\"23.999606103\",\"address\":\"Fcce9NqZooYtsZH3FZNeCafKFzMCjyF5eQEwsFp7y1me\",\"name\":\"UGR / SOL\",\"pool_created_at\":\"2026-12-14T02:53:08Z\",\"fdv_usd\":\"2377871043.13326\",\"market_cap_usd\":null,\"price_change_percentage\":{\"m5\":\"0.267\",\"m15\":\"0.351\",\"m30\":\"0.899\",\"h1\":\"2.701\",\"h6\":\"17.286\",\"h24\":\"33547.234\"},\"transactions\":{\"m5\":{\"buys\":2916,\"sells\":2830,\"buyers\":2299,\"sellers\":2273,\"unique_traders\":2776},\"m15\":{\"buys\":9461,\"sells\":9198,\"buyers\":2914,\"sellers\":2909,\"unique_traders\":2914},\"m30\":{\"buys\":19230,\"sells\":18683,\"buyers\":2917,\"sellers\":2912,\"unique_traders\":2917},\"h1\":{\"buys\":38777,\"sells\":37705,\"buyers\":2921,\"sellers\":2915,\"unique_traders\":2922},\"h6\":{\"buys\":176286,\"sells\":170031,\"buyers\":2964,\"sellers\":2947,\"unique_traders\":2969},\"h24\":{\"buys\":177150,\"sells\":170103,\"buyers\":2982,\"sellers\":2959,\"unique_traders\":2988}},\"volume_usd\":{\"m5\":\"1910.2470213858\",\"m15\":\"6817.8569236009\",\"m30\":\"14214.0587772235\",\"h1\":\"28680.3304795435\",\"h6\":\"170039.672925164\",\"h24\":\"1615282.57893288\"},\"reserve_in_usd\":\"3084036.8013\"},\"relationships\":{\"base_token\":{\"data\":{\"id\":\"solana_dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump\",\"type\":\"token\"}},\"quote_token\":{\"data\":{\"id\":\"solana_So11111111111111111111111111111111111111112\",\"type\":\"token\"}},\"dex\":{\"data\":{\"id\":\"pumpswap\",\"type\":\"dex\"}}}},{\"id\":\"solana_9gVJrN9UtQ5qkqTwXiU5AimGP2v9mgbGoDBNC7d8V3ZX\",\"type\":\"pool\",\"attributes\":{\"base_token_price_usd\":\"0.0000013195213629082434451495736561361563095815942229024216531572873\",\"base_token_price_native_currency\":\"0.000000023453687354789\",\"quote_token_price_usd\":\"56.984278014898804708596307387506085786722893885\",\"quote_token_price_native_currency\":\"1.0\",\"base_token_price_quote_token\":\"0.00000002345368735\",\"quote_token_price_base_token\":\"42637218.825031\",\"address\":\"9gVJrN9UtQ5qkqTwXiU5AimGP2v9mgbGoDBNC7d8V3ZX\",\"name\":\"Snowloop / SOL\",\"pool_created_at\":\"2026-12-14T00:57:06Z\",\"fdv_usd\":\"1308.375281405\",\"market_cap_usd\":null,\"price_change_percentage\":{\"m5\":\"0\",\"m15\":\"0\",\"m30\":\"0\",\"h1\":\"-1.486\",\"h6\":\"-96.311\",\"h24\":\"-99.041\"},\"transactions\":{\"m5\":{\"buys\":0,\"sells\":0,\"buyers"
+ },
+ "gt_trending_pumpswap": {
+  "status": 200,
+  "len": 33945,
+  "head": "{\"data\":[{\"id\":\"solana_2hAZAsB63kGThF2BvhoMxoSUGWk8mvkdWudVXGNLLKQ4\",\"type\":\"pool\",\"attributes\":{\"base_token_price_usd\":\"0.00087516140235687143593688416909100910862067465283317895056714691\",\"base_token_price_native_currency\":\"0.0000158918974998018\",\"quote_token_price_usd\":\"46682.427813269900913503864910024734622995230341491992655856765\",\"quote_token_price_native_currency\":\"821.267126454423\",\"base_token_price_quote_token\":\"0.000000019350461\",\"quote_token_price_base_token\":\"51678355.3672345\",\"address\":\"2hAZAsB63kGThF2BvhoMxoSUGWk8mvkdWudVXGNLLKQ4\",\"name\":\"BROK / WBTC\",\"pool_created_at\":\"2026-12-12T08:11:11Z\",\"fdv_usd\":\"850644.767446552\",\"market_cap_usd\":null,\"price_change_percentage\":{\"m5\":\"-0.469\",\"m15\":\"-11.664\",\"m30\":\"-19.729\",\"h1\":\"-16.613\",\"h6\":\"-27.665\",\"h24\":\"1488.561\"},\"transactions\":{\"m5\":{\"buys\":56,\"sells\":31,\"buyers\":42,\"sellers\":21,\"unique_traders\":55},\"m15\":{\"buys\":140,\"sells\":73,\"buyers\":96,\"sellers\":53,\"unique_traders\":137},\"m30\":{\"buys\":206,\"sells\":105,\"buyers\":127,\"sellers\":74,\"unique_traders\":186},\"h1\":{\"buys\":380,\"sells\":256,\"buyers\":206,\"sellers\":159,\"unique_traders\":325},\"h6\":{\"buys\":1504,\"sells\":1463,\"buyers\":659,\"sellers\":767,\"unique_traders\":1182},\"h24\":{\"buys\":28993,\"sells\":22365,\"buyers\":7530,\"sellers\":6066,\"unique_traders\":9161}},\"volume_usd\":{\"m5\":\"20536.8233048822\",\"m15\":\"31854.5135148667\",\"m30\":\"40234.7486882246\",\"h1\":\"70638.0227412989\",\"h6\":\"315094.772459974\",\"h24\":\"4458649.89087166\"},\"reserve_in_usd\":\"95692.9236\"},\"relationships\":{\"base_token\":{\"data\":{\"id\":\"solana_2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH\",\"type\":\"token\"}},\"quote_token\":{\"data\":{\"id\":\"solana_3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh\",\"type\":\"token\"}},\"dex\":{\"data\":{\"id\":\"pumpswap\",\"type\":\"dex\"}}}},{\"id\":\"solana_BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1\",\"type\":\"pool\",\"attributes\":{\"base_token_price_usd\":\"0.0022425217038594405141079112813282123704009330982643976995963494\",\"base_token_price_native_currency\":\"0.0000396252843865589\",\"quote_token_price_usd\":\"56.697901371981028883958416300868134425697691655\",\"quote_token_price_native_currency\":\"1.0\",\"base_token_price_quote_token\":\"0.00003962528439\",\"quote_token_price_base_token\":\"25236.4119395243\",\"address\":\"BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1\",\"name\":\"AgenC / SOL\",\"pool_created_at\":\"2026-05-01T00:05:27Z\",\"fdv_usd\":\"2242318.41902013\",\"market_cap_usd\":\"2242318.41902018\",\"price_change_percentage\":{\"m5\":\"-0.094\",\"m15\":\"-0.024\",\"m30\":\"-0.295\",\"h1\":\"6.121\",\"h6\":\"-1.917\",\"h24\":\"39.72\"},\"transactions\":{\""
+ },
+ "rpc_sigs_mig": {
+  "status": 200,
+  "len": 4616,
+  "head": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1797271427,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"5L3ruvi5WMYDGRtFhBtkWhLYzfLWtvP2HZHXXZxtJN2Cbp9ZgwB25eJXLRmE4j84bpN8XPPVxcVA7sAac6NG52ie\",\"slot\":481502182,\"transactionIndex\":161},{\"blockTime\":1797271395,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4nZy52XcN3suq5jwM8YYDKDikRMXnPTfTvyNYYppf9hcFwBm55oF17NzooktzJaFpgfPecS6sFNZL4xUzL5NfEKY\",\"slot\":481502033,\"transactionIndex\":178},{\"blockTime\":1797271395,\"confirmationStatus\":\"finalized\",\"err\":{\"InstructionError\":[4,{\"Custom\":6040}]},\"memo\":null,\"signature\":\"4pqh9MUsJLLp7Yn815MbbT9MQ1P4ceoQipk1zfowdugeupFgSZVZTYx1ewjVGQHgmUUbDWDDiFk9tBaZhNwFQRUN\",\"slot\":481502032,\"transactionIndex\":184},{\"blockTime\":1797271395,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2iG4GvTivSEodR3EGgKh64xXSPyKkPZjUTZD9JUQMC2aiXoA4qgAsSr1cJn44C1aQpWhXnTuYwyuZwTiZLhRRooj\",\"slot\":481502031,\"transactionIndex\":227},{\"blockTime\":1797271395,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2iVAYv1XWnk7T7WRAUdi5bY9eJwXLAYBtdtj4ovqtoRNzAhwcJ5FrrJr6MaAbMScR45oWc6DDsLwwNWo3bzCptpF\",\"slot\":481502030,\"transactionIndex\":138},{\"blockTime\":1797271394,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"4qnX5Y9z7KCxCVRSMXpLMZGsgmwEPRAHQWjTGxjVfueYYRsdLkxJhpzpgFvTtcdsfdv9uVSMe2nYy93gD1oL1q2Z\",\"slot\":481502028,\"transactionIndex\":182},{\"blockTime\":1797271394,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3viwuMf2fdv1ZXqDiop7K6PFwZKGkh3WZovFCj5kPAJdKKag7P375FdBLXz1tdZ35R3S6acEEU4MkVknqcZXBWty\",\"slot\":481502028,\"transactionIndex\":73},{\"blockTime\":1797271171,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2etWUvsZPfovy7AvPwN9adgmXhR2jF9bRmFDvUqj6Xvjye8FHBQzCFKWW4hmTXo7CgX2AwbwfFYTmf4o7gsQYMz4\",\"slot\":481500993,\"transactionIndex\":91},{\"blockTime\":1797271162,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"2A5dyCKhwTUbZ9SF4PnUTWtRU5wS7hrM7AgYunL4cVjmgH9Tj1N1JXGY6KgpLBxFwnsJB5paSWUgp2QikESCbo6E\",\"slot\":481500949,\"transactionIndex\":340},{\"blockTime\":1797271161,\"confirmationStatus\":\"finalized\",\"err\":{\"InstructionError\":[2,\"IllegalOwner\"]},\"memo\":null,\"signature\":\"3mkeJYgqsQ8n1oF6H16mUNk5aw7ocToXkZz1hBBw8V74xuE8NSTUQbVQw1mKZsHcmf8epDCmMHAcW2MD43thb9dA\",\"slot\":481500948,\"transactionIndex\":240},{\"blockTime\":1797271161,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\"3Eeit7pHYrKndHFK1cwfcXZwtrdyC9vv5tUza3zxD7hz8qhbPpRZ2KpMY5WqQkhuy87ZGmT"
+ },
+ "rpc_sig_times": [
+  1797271427,
+  1797271395,
+  1797271395,
+  1797271395,
+  1797271395,
+  1797271394,
+  1797271394,
+  1797271171,
+  1797271162,
+  1797271161,
+  1797271161,
+  1797271161,
+  1797270980,
+  1797270979,
+  1797270979,
+  1797270961,
+  1797270960,
+  1797270936,
+  1797270842,
+  1797270827
+ ],
+ "rpc_tx0": {
+  "status": 200,
+  "len": 32509,
+  "head": "{\"jsonrpc\":\"2.0\",\"result\":{\"blockTime\":1797271427,\"meta\":{\"computeUnitsConsumed\":279886,\"costUnits\":290631,\"err\":null,\"fee\":55000,\"innerInstructions\":[{\"index\":2,\"instructions\":[{\"parsed\":{\"info\":{\"ac"
+ },
+ "rpc_tx0_mints": [
+  "6SmAtq7JJoezabugfHsCDeySJCuBSZtpexactAaoFh9L",
+  "So11111111111111111111111111111111111111112"
+ ],
+ "rpc_tx0_logs": [
+  "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+  "Program ComputeBudget111111111111111111111111111111 success",
+  "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+  "Program ComputeBudget111111111111111111111111111111 success",
+  "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]",
+  "Program log: Instruction: MigrateV2",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+  "Program log: CreateIdempotent",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]",
+  "Program log: Instruction: GetAccountDataSize",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1495 of 434022 compute units",
+  "Program return: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb qgAAAAAAAAA=",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+  "Program 11111111111111111111111111111111 invoke [3]",
+  "Program 11111111111111111111111111111111 success",
+  "Program log: Initialize the associated token account",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]",
+  "Program log: Instruction: InitializeImmutableOwner",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 734 of 427705 compute units",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]",
+  "Program log: Instruction: InitializeAccount3",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3107 of 424634 compute units",
+  "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 18322 of 439511 compute units"
+ ],
+ "dexs_profiles_latest": {
+  "status": 200,
+  "len": 24622,
+  "head": "[{\"url\":\"https://dexscreener.com/robinhood/0x1f554f743182143669835a4d3b4c88c0f97a4f08\",\"chainId\":\"robinhood\",\"tokenAddress\":\"0x1f554f743182143669835a4d3B4c88C0f97a4f08\",\"icon\":\"https://cdn.dexscreener.com/cms/images/UQdnW-0wgzWzobeh?width=64&height=64&fit=crop&quality=95&format=auto\",\"header\":\"https://cdn.dexscreener.com/cms/images/g7N2E-CRCSbPswtY?width=600&height=200&fit=crop&quality=95&format=auto\",\"openGraph\":\"https://cdn.dexscreener.com/token-images/og/robinhood/0x1f554f743182143669835a4d3b4c88c0f97a4f08?timestamp=1797271200000\",\"description\":\"SWOLE CAT ($SWOLECAT) \u2014 The Original Muscle of Robinhood. \ud83d\udc08\ud83d\udcaa\\n\\nBack in April 2021, Robinhood co-founder and CEO Vlad Tenev shared a meme depicting Robinhood as a muscular, confident cat standing alongside a crying Cash Cat \u2014 a reference to Robinhood\u2019s early identity.\\n\\nWhile everyone has been chasing the Cash Cat narrative, the strongest character in the original meme has been hiding in plain sight.\\n\\nThat character is Swole Cat.\\n\\nNot a randomly invented mascot. Not another forced animal narrative. A character straight from Vlad\u2019s own meme, years before Robinhood Chain was even announced.\\n\\nThe lore is real. The cat is swole.\\n\\n$SWOLECAT \u2014 Built different. \ud83d\udcaa\",\"links\":[{\"type\":\"twitter\",\"url\":\"https://x.com/vladtenev/status/1382390320663560197\"},{\"type\":\"telegram\",\"url\":\"https://t.me/SwoleCatRBH\"}],\"cto\":false},{\"url\":\"https://dexscreener.com/solana/8tb8v5mx1jyq5juekxz5uogdgwbh9kvfiywow6zzgr1w\",\"chainId\":\"solana\",\"tokenAddress\":\"8Tb8v5MX1JyQ5JUEKXz5UoGDGwBh9KvfiYwoW6zzGR1w\",\"icon\":\"https://cdn.dexscreener.com/cms/images/ori9z_NIs0W04WD5?width=64&height=64&fit=crop&quality=95&format=auto\",\"header\":\"https://cdn.dexscreener.com/cms/images/_fMyeXUP08mjW5qK?width=600&height=200&fit=crop&quality=95&format=auto\",\"openGraph\":\"https://cdn.dexscreener.com/token-images/og/solana/8Tb8v5MX1JyQ5JUEKXz5UoGDGwBh9KvfiYwoW6zzGR1w?timestamp=1797271200000\",\"description\":\"A privacy layer for Bitcoin. Deposit, pay, trade and launch coins in private. Every block signed with quantum safe keys.\",\"links\":[{\"label\":\"Website\",\"url\":\"https://mordant.xyz/\"},{\"type\":\"twitter\",\"url\":\"https://x.com/mordantxyz\"}],\"cto\":false},{\"url\":\"https://dexscreener.com/solana/8abjcx3sfqtymi3fbfcxkkf5rxm9kgzjdv7u8p3fpump\",\"chainId\":\"solana\",\"tokenAddress\":\"8AbJcx3sfQtymi3fBFcXKkF5RXM9kgZJDv7u8p3Fpump\",\"icon\":\"https://cdn.dexscreener.com/cms/images/ZI9iv5mbN0ITLyPw?width=64&height=64&fit=crop&quality=95&format=auto\",\"header\":\"https://cdn.dexscreener.com"
+ }
+}
