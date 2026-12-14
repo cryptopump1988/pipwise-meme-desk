@@ -95,10 +95,12 @@ def new_graduations(st):
         t = x.get("blockTime") or 0
         if x.get("err") is not None or t < SCAN["stop_at"] or x["signature"] in done:
             continue
-        done[x["signature"]] = t
-        tx = rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        tx = rpc("getTransaction", [x["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}], tries=2)
         time.sleep(0.3)
-        m = (tx or {}).get("meta") or {}
+        if not tx:
+            continue  # try again next run
+        done[x["signature"]] = t
+        m = tx.get("meta") or {}
         if not any("Instruction: Migrate" in l for l in (m.get("logMessages") or [])):
             continue
         mints = {b["mint"] for b in m.get("postTokenBalances") or []} - {WSOL}
@@ -115,15 +117,21 @@ def token_market(mints):
     for i in range(0, len(mints), 30):
         chunk = mints[i:i + 30]
         j = get(f"{GT}/networks/solana/tokens/multi/{','.join(chunk)}", {"include": "top_pools"})
-        pools = {p["id"]: p.get("attributes", {}) for p in (j or {}).get("included", []) or [] if p.get("type") == "pool"}
+        pools = {p["id"]: p for p in (j or {}).get("included", []) or [] if p.get("type") == "pool"}
         for tkn in (j or {}).get("data", []) or []:
             a = tkn.get("attributes", {})
             tp = ((tkn.get("relationships", {}).get("top_pools") or {}).get("data") or [])
-            pa = pools.get(tp[0]["id"], {}) if tp else {}
-            out[a.get("address")] = {"price": float(a.get("price_usd") or 0), "name": a.get("name") or "", "symbol": a.get("symbol") or "",
+            cand = [pools[q["id"]] for q in tp if q["id"] in pools]
+            # after graduation the bonding-curve pool is empty: use the deepest pool (the PumpSwap one)
+            best = max(cand, key=lambda q: float(q.get("attributes", {}).get("reserve_in_usd") or 0), default={})
+            pa = best.get("attributes", {})
+            is_base = ((best.get("relationships", {}).get("base_token") or {}).get("data") or {}).get("id", "") == "solana_" + a.get("address", "")
+            ppx = pa.get("base_token_price_usd") if is_base else pa.get("quote_token_price_usd")
+            out[a.get("address")] = {"price": float(ppx or a.get("price_usd") or 0), "name": a.get("name") or "", "symbol": a.get("symbol") or "",
                                      "pool": pa.get("address"), "liq": float(pa.get("reserve_in_usd") or a.get("total_reserve_in_usd") or 0),
                                      "fdv": float(a.get("fdv_usd") or 0), "tx5": (pa.get("transactions") or {}).get("m5", {}),
-                                     "vol5": float((pa.get("volume_usd") or {}).get("m5") or 0)}
+                                     "vol5": float((pa.get("volume_usd") or {}).get("m5") or 0),
+                                     "pool_dex": ((best.get("relationships", {}).get("dex") or {}).get("data") or {}).get("id")}
         time.sleep(GAP)
     return out
 
